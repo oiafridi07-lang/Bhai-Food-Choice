@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ভাই, কী খাবি? 🍽️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+:root{--pink:#fff0e6;--orange:#ff8a3d;--dark:#4b2b1b;--cream:#fffaf5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:linear-gradient(145deg,#fff0e6,#ffe0c5);color:var(--dark);min-height:100vh;display:grid;place-items:center;padding:20px}
+main{width:min(760px,100%);background:rgba(255,250,245,.97);border:1px solid #ffd4b3;border-radius:30px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #8b4b2520;text-align:center;position:relative;overflow:hidden}
+main:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffe3cf;right:-90px;top:-95px;z-index:0}
+main>*{position:relative;z-index:1}
+.kicker{color:#c45c20;font-weight:800;letter-spacing:.04em} .hero{font-size:clamp(48px,12vw,82px);margin:8px 0;display:flex;justify-content:center;gap:10px;animation:bob 2.5s ease-in-out infinite}.hero span:nth-child(2){animation-delay:.25s}.hero span:nth-child(3){animation-delay:.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.pill{display:inline-block;background:#ffeadb;color:#a54e1e;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:800;margin:2px 0 10px}
+.surprise{margin:-8px auto 22px;max-width:500px;background:#fff5ec;border:1px dashed #f2b78e;padding:10px 14px;border-radius:14px;color:#805237;font-size:14px}.title{font-size:clamp(28px,6vw,42px);margin:0 0 8px}.sub{font-size:17px;line-height:1.7;color:#79543d;margin:0 auto 24px;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
+.food{border:2px solid #f4d2bb;background:white;border-radius:18px;padding:15px;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--dark);font:inherit;transition:.18s}
+.food:hover{transform:translateY(-2px);border-color:var(--orange)}.food.selected{border-color:#e66d24;background:#fff0e4;box-shadow:0 0 0 3px #ffb47c40}
+.emoji{font-size:30px}.food strong{display:block;font-size:16px}.food small{color:#906c54}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+button.action{border:0;border-radius:999px;padding:13px 22px;font:700 16px inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}button.action:hover{transform:translateY(-2px);box-shadow:0 8px 18px #8b4b2520}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#ed762d;color:white;box-shadow:0 8px 18px #ed762d35}.secondary{background:#ffe4d0;color:#8b461d}
+#result{display:none;margin-top:20px;padding:18px;border-radius:18px;background:#fff0e4;border:1px dashed #ed9b64;line-height:1.7}
+footer{font-size:12px;color:#a17d65;margin-top:24px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.food{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">KOLKATA FOOD CHECK 🍴</div>
+  <div class="hero" aria-hidden="true"><span>🍗</span><span>🍟</span><span>🍕</span></div>
+  <div class="pill">📍 কলকাতা থেকে ভালোবাসা</div>
+  <h1 class="title">এই ভাই! আজ কী খাবি? 😋</h1>
+  <p class="sub">তুই শুধু পছন্দ কর—কলকাতা থেকে তোর জন্য জম্পেশ কিছু নিয়ে যাব! নিচে একটা খাবার বেছে নে 👇</p>
+  <div class="surprise">🎁 <b>চমক:</b> সিদ্ধান্ত নিতে না পারলে “আমার জন্য বেছে দে” চাপ দে!</div>
+  <section class="grid" aria-label="খাবারের পছন্দ">
+    <button class="food" data-food="কাটলেট"><span class="emoji">🥪</span><span><strong>কাটলেট</strong><small>কলকাতার স্পেশাল</small></span></button>
+    <button class="food" data-food="বিরিয়ানি"><span class="emoji">🍛</span><span><strong>বিরিয়ানি</strong><small>আলুসহ জমজমাট</small></span></button>
+    <button class="food" data-food="রোল"><span class="emoji">🌯</span><span><strong>কাঠি রোল</strong><small>চিকেন / এগ</small></span></button>
+    <button class="food" data-food="ফুচকা"><span class="emoji">🥙</span><span><strong>ফুচকা</strong><small>টক-ঝাল মজা</small></span></button>
+    <button class="food" data-food="মিষ্টি"><span class="emoji">🍮</span><span><strong>মিষ্টি</strong><small>রসগোল্লা / সন্দেশ</small></span></button>
+    <button class="food" data-food="চিকেন চপ"><span class="emoji">🍗</span><span><strong>চিকেন চপ</strong><small>সঙ্গে সস</small></span></button>
+    <button class="food" data-food="চাউমিন"><span class="emoji">🍜</span><span><strong>চাউমিন</strong><small>ঝাল-ঝাল</small></span></button>
+    <button class="food" data-food="যা ভালো লাগে"><span class="emoji">🎁</span><span><strong>তোর যা ভালো লাগে</strong><small>সারপ্রাইজ দে!</small></span></button>
+  </section>
+  <div class="actions">
+    <button class="action secondary" id="random">আমার জন্য বেছে দে 🎲</button>
+    <button class="action primary" id="send">এইটাই চাই! ❤️</button>
+    <button class="action secondary" id="share" disabled>দাদাকে/ভাইকে জানাও 📲</button>
+    <button class="action secondary" id="reset">আবার বাছব</button>
+  </div>
+  <div id="result" role="status"></div>
+  <footer>Made with ❤️ in Kolkata · তোর পছন্দটাই শেষ কথা, ভাই!</footer>
+</main>
+<script>
+const choices=[...document.querySelectorAll('.food')];
+const randomBtn=document.getElementById('random');
+randomBtn.addEventListener('click',()=>{
+  const pick=choices[Math.floor(Math.random()*choices.length)];
+  pick.click();
+  pick.scrollIntoView({behavior:'smooth',block:'center'});
+});
+const result=document.getElementById('result');
+let chosen='';
+choices.forEach(btn=>btn.addEventListener('click',()=>{
+  choices.forEach(x=>x.classList.remove('selected'));
+  btn.classList.add('selected'); chosen=btn.dataset.food; result.style.display='none';
+}));
+const shareBtn=document.getElementById('share');
+document.getElementById('send').addEventListener('click',()=>{
+  if(!chosen){result.textContent='আগে একটা খাবার বেছে নে ভাই! 😄';}
+  else {
+    result.textContent=`ইয়েস! তোর জন্য "${chosen}" নিয়ে আসব। এবার “তোমাকে জানাও” চাপ দিয়ে আমাকে WhatsApp-এ পাঠিয়ে দে! 😋❤️`;
+    shareBtn.disabled=false;
+  }
+  result.style.display='block';
+});
+shareBtn.addEventListener('click',async()=>{
+  if(!chosen)return;
+  const message=`আমি কলকাতা থেকে এটা খেতে চাই: ${chosen} 😋`;
+  if(navigator.share){
+    try{await navigator.share({title:'ভাই, আমার খাবারের পছন্দ',text:message});}
+    catch(e){}
+  }else{
+    try{await navigator.clipboard.writeText(message);result.textContent='মেসেজ কপি হয়েছে। এবার WhatsApp-এ তোমাকে পাঠিয়ে দে!';}
+    catch(e){result.textContent=message+' — এটা কপি করে WhatsApp-এ পাঠিয়ে দে।';}
+  }
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  chosen='';choices.forEach(x=>x.classList.remove('selected'));shareBtn.disabled=true;result.style.display='none';
+});
+</script>
+</body>
+</html>
